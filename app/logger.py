@@ -13,6 +13,7 @@ def setup_logger():
 
     logger = logging.getLogger("secure_task_manager")
     logger.setLevel(logging.INFO)
+    logger.propagate=False
     # Prevent duplicate handler
     if logger.handlers:
         return logger

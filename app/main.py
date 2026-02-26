@@ -13,11 +13,11 @@ def main():
         # Simulate error
         raise TaskNotFoundError("Task ID 1 does not exist.")
     except SecureTaskManagerError as e:
-        logger.error(f"Application error: {e}")
+        logger.exception(f"Application error: {e}")
         print(f"Error: {e}")
 
     except Exception as e:
-        logger.critical(f"Unexpected error: {e}")
+        logger.exception(f"Unexpected critical error: {e}")
         print("A critical unexpected error occurred.")
 
     print("Secure Task Manager CLI is running...")
